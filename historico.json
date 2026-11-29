@@ -1918,5 +1918,85 @@
       "local": "At.Madrid",
       "visitante": "Viking"
     }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 25,
+    "partidos": [
+      {
+        "partido": 1,
+        "local": "Betis",
+        "visitante": "Rayo"
+      },
+      {
+        "partido": 2,
+        "local": "Málaga",
+        "visitante": "Ath.Club"
+      },
+      {
+        "partido": 3,
+        "local": "Elche",
+        "visitante": "At.Madrid"
+      },
+      {
+        "partido": 4,
+        "local": "R.Madrid",
+        "visitante": "Alavés"
+      },
+      {
+        "partido": 5,
+        "local": "Valencia",
+        "visitante": "Osasuna"
+      },
+      {
+        "partido": 6,
+        "local": "Deportivo",
+        "visitante": "Barcelona"
+      },
+      {
+        "partido": 7,
+        "local": "Celta",
+        "visitante": "Villarreal"
+      },
+      {
+        "partido": 8,
+        "local": "R.Sociedad",
+        "visitante": "Sevilla"
+      },
+      {
+        "partido": 9,
+        "local": "Las Palmas",
+        "visitante": "Andorra FC"
+      },
+      {
+        "partido": 10,
+        "local": "Albacete",
+        "visitante": "Tenerife"
+      },
+      {
+        "partido": 11,
+        "local": "Eibar",
+        "visitante": "Burgos"
+      },
+      {
+        "partido": 12,
+        "local": "Granada",
+        "visitante": "Ceuta"
+      },
+      {
+        "partido": 13,
+        "local": "Mallorca",
+        "visitante": "Castellón"
+      },
+      {
+        "partido": 14,
+        "local": "Almería",
+        "visitante": "Sporting"
+      }
+    ],
+    "pleno15": {
+      "local": "Espanyol",
+      "visitante": "Getafe"
+    }
   }
 ]
