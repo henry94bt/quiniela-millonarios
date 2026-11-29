@@ -4,84 +4,84 @@
     "jornada": "https://static.quinielista.es/quinielista/jornada_quiniela.json",
     "cartel": "https://www.mundodeportivo.com/servicios/quiniela"
   },
-  "_actualizado": "2026-11-25",
+  "_actualizado": "2026-11-29",
   "temporada": "2026-2027",
-  "jornada": 25,
-  "cartelJornada": 25,
+  "jornada": 26,
+  "cartelJornada": 26,
   "partidos": [
     {
       "partido": 1,
-      "local": "Betis",
-      "visitante": "Rayo"
+      "local": "R.Sociedad",
+      "visitante": "R.Madrid"
     },
     {
       "partido": 2,
-      "local": "Málaga",
-      "visitante": "Ath.Club"
+      "local": "Albacete",
+      "visitante": "Las Palmas"
     },
     {
       "partido": 3,
-      "local": "Elche",
-      "visitante": "At.Madrid"
+      "local": "Cartagena",
+      "visitante": "Elche"
     },
     {
       "partido": 4,
-      "local": "R.Madrid",
-      "visitante": "Alavés"
+      "local": "Extremadura",
+      "visitante": "Betis"
     },
     {
       "partido": 5,
-      "local": "Valencia",
-      "visitante": "Osasuna"
+      "local": "Numancia",
+      "visitante": "Ath.Club"
     },
     {
       "partido": 6,
-      "local": "Deportivo",
-      "visitante": "Barcelona"
+      "local": "Mirandés",
+      "visitante": "Leganés"
     },
     {
       "partido": 7,
-      "local": "Celta",
-      "visitante": "Villarreal"
+      "local": "Almería",
+      "visitante": "Granada"
     },
     {
       "partido": 8,
-      "local": "R.Sociedad",
-      "visitante": "Sevilla"
+      "local": "Rayo Mj",
+      "visitante": "Mallorca"
     },
     {
       "partido": 9,
-      "local": "Las Palmas",
-      "visitante": "Andorra FC"
+      "local": "Sestao River",
+      "visitante": "Villarreal"
     },
     {
       "partido": 10,
-      "local": "Albacete",
-      "visitante": "Tenerife"
+      "local": "Atl.Paso",
+      "visitante": "Sevilla"
     },
     {
       "partido": 11,
-      "local": "Eibar",
-      "visitante": "Burgos"
+      "local": "Amorebieta",
+      "visitante": "Osasuna"
     },
     {
       "partido": 12,
-      "local": "Granada",
-      "visitante": "Ceuta"
+      "local": "R.Zaragoza",
+      "visitante": "Burgos"
     },
     {
       "partido": 13,
-      "local": "Mallorca",
-      "visitante": "Castellón"
+      "local": "CD.Coria",
+      "visitante": "Málaga"
     },
     {
       "partido": 14,
-      "local": "Almería",
-      "visitante": "Sporting"
+      "local": "Jaén",
+      "visitante": "Valencia"
     }
   ],
   "pleno15": {
-    "local": "Espanyol",
-    "visitante": "Getafe"
+    "local": "Barcelona",
+    "visitante": "At.Madrid"
   }
 }
