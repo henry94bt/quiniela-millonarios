@@ -1998,5 +1998,85 @@
       "local": "Espanyol",
       "visitante": "Getafe"
     }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 26,
+    "partidos": [
+      {
+        "partido": 1,
+        "local": "R.Sociedad",
+        "visitante": "R.Madrid"
+      },
+      {
+        "partido": 2,
+        "local": "Albacete",
+        "visitante": "Las Palmas"
+      },
+      {
+        "partido": 3,
+        "local": "Cartagena",
+        "visitante": "Elche"
+      },
+      {
+        "partido": 4,
+        "local": "Extremadura",
+        "visitante": "Betis"
+      },
+      {
+        "partido": 5,
+        "local": "Numancia",
+        "visitante": "Ath.Club"
+      },
+      {
+        "partido": 6,
+        "local": "Mirandés",
+        "visitante": "Leganés"
+      },
+      {
+        "partido": 7,
+        "local": "Almería",
+        "visitante": "Granada"
+      },
+      {
+        "partido": 8,
+        "local": "Rayo Mj",
+        "visitante": "Mallorca"
+      },
+      {
+        "partido": 9,
+        "local": "Sestao River",
+        "visitante": "Villarreal"
+      },
+      {
+        "partido": 10,
+        "local": "Atl.Paso",
+        "visitante": "Sevilla"
+      },
+      {
+        "partido": 11,
+        "local": "Amorebieta",
+        "visitante": "Osasuna"
+      },
+      {
+        "partido": 12,
+        "local": "R.Zaragoza",
+        "visitante": "Burgos"
+      },
+      {
+        "partido": 13,
+        "local": "CD.Coria",
+        "visitante": "Málaga"
+      },
+      {
+        "partido": 14,
+        "local": "Jaén",
+        "visitante": "Valencia"
+      }
+    ],
+    "pleno15": {
+      "local": "Barcelona",
+      "visitante": "At.Madrid"
+    }
   }
 ]
