@@ -2078,5 +2078,85 @@
       "local": "Barcelona",
       "visitante": "At.Madrid"
     }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 27,
+    "partidos": [
+      {
+        "partido": 1,
+        "local": "Racing S.",
+        "visitante": "Deportivo"
+      },
+      {
+        "partido": 2,
+        "local": "Rayo",
+        "visitante": "Levante"
+      },
+      {
+        "partido": 3,
+        "local": "Villarreal",
+        "visitante": "R.Sociedad"
+      },
+      {
+        "partido": 4,
+        "local": "Barcelona",
+        "visitante": "Celta"
+      },
+      {
+        "partido": 5,
+        "local": "Osasuna",
+        "visitante": "Elche"
+      },
+      {
+        "partido": 6,
+        "local": "Ath.Club",
+        "visitante": "R.Madrid"
+      },
+      {
+        "partido": 7,
+        "local": "Getafe",
+        "visitante": "Valencia"
+      },
+      {
+        "partido": 8,
+        "local": "At.Madrid",
+        "visitante": "Betis"
+      },
+      {
+        "partido": 9,
+        "local": "Burgos",
+        "visitante": "Cádiz"
+      },
+      {
+        "partido": 10,
+        "local": "Castellón",
+        "visitante": "Almería"
+      },
+      {
+        "partido": 11,
+        "local": "Ceuta",
+        "visitante": "Albacete"
+      },
+      {
+        "partido": 12,
+        "local": "Córdoba",
+        "visitante": "Las Palmas"
+      },
+      {
+        "partido": 13,
+        "local": "Sabadell",
+        "visitante": "Eibar"
+      },
+      {
+        "partido": 14,
+        "local": "Sporting",
+        "visitante": "Granada"
+      }
+    ],
+    "pleno15": {
+      "local": "Sevilla",
+      "visitante": "Málaga"
+    }
   }
 ]
