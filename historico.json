@@ -2238,5 +2238,85 @@
       "local": "Barcelona",
       "visitante": "Man.City"
     }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 29,
+    "partidos": [
+      {
+        "partido": 1,
+        "local": "Levante",
+        "visitante": "Alavés"
+      },
+      {
+        "partido": 2,
+        "local": "Villarreal",
+        "visitante": "Rayo"
+      },
+      {
+        "partido": 3,
+        "local": "Málaga",
+        "visitante": "Barcelona"
+      },
+      {
+        "partido": 4,
+        "local": "Betis",
+        "visitante": "Racing S."
+      },
+      {
+        "partido": 5,
+        "local": "At.Madrid",
+        "visitante": "Valencia"
+      },
+      {
+        "partido": 6,
+        "local": "Deportivo",
+        "visitante": "Ath.Club"
+      },
+      {
+        "partido": 7,
+        "local": "R.Sociedad",
+        "visitante": "Getafe"
+      },
+      {
+        "partido": 8,
+        "local": "Granada",
+        "visitante": "Girona"
+      },
+      {
+        "partido": 9,
+        "local": "Córdoba",
+        "visitante": "Castellón"
+      },
+      {
+        "partido": 10,
+        "local": "Mallorca",
+        "visitante": "Burgos"
+      },
+      {
+        "partido": 11,
+        "local": "Valencia (f)",
+        "visitante": "Barcelona (f)"
+      },
+      {
+        "partido": 12,
+        "local": "Alavés (f)",
+        "visitante": "R.Madrid (f)"
+      },
+      {
+        "partido": 13,
+        "local": "R.Sociedad (f)",
+        "visitante": "At.Madrid (f)"
+      },
+      {
+        "partido": 14,
+        "local": "Espanyol (f)",
+        "visitante": "Sevilla (f)"
+      }
+    ],
+    "pleno15": {
+      "local": "R.Madrid",
+      "visitante": "Osasuna"
+    }
   }
 ]
