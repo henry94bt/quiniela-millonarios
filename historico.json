@@ -2318,5 +2318,85 @@
       "local": "R.Madrid",
       "visitante": "Osasuna"
     }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 30,
+    "partidos": [
+      {
+        "partido": 1,
+        "local": "Antequera CF",
+        "visitante": "Villarreal"
+      },
+      {
+        "partido": 2,
+        "local": "R.Zaragoza",
+        "visitante": "Barcelona"
+      },
+      {
+        "partido": 3,
+        "local": "Cartagena",
+        "visitante": "Sevilla"
+      },
+      {
+        "partido": 4,
+        "local": "Castellón",
+        "visitante": "Albacete"
+      },
+      {
+        "partido": 5,
+        "local": "Arosa Sc",
+        "visitante": "At.Madrid"
+      },
+      {
+        "partido": 6,
+        "local": "R.Majadahonda",
+        "visitante": "Osasuna"
+      },
+      {
+        "partido": 7,
+        "local": "Sant Andreu",
+        "visitante": "Valencia"
+      },
+      {
+        "partido": 8,
+        "local": "Mirandés",
+        "visitante": "Deportivo"
+      },
+      {
+        "partido": 9,
+        "local": "Cádiz",
+        "visitante": "Sporting"
+      },
+      {
+        "partido": 10,
+        "local": "Granada",
+        "visitante": "Ath.Club"
+      },
+      {
+        "partido": 11,
+        "local": "Avila",
+        "visitante": "R.Madrid"
+      },
+      {
+        "partido": 12,
+        "local": "Panathinaikos",
+        "visitante": "Brighton"
+      },
+      {
+        "partido": 13,
+        "local": "Atalanta",
+        "visitante": "Mjallby"
+      },
+      {
+        "partido": 14,
+        "local": "Gent",
+        "visitante": "Brann"
+      }
+    ],
+    "pleno15": {
+      "local": "Ajax",
+      "visitante": "Getafe"
+    }
   }
 ]
