@@ -2398,5 +2398,85 @@
       "local": "Ajax",
       "visitante": "Getafe"
     }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 31,
+    "partidos": [
+      {
+        "partido": 1,
+        "local": "Sevilla",
+        "visitante": "Racing S."
+      },
+      {
+        "partido": 2,
+        "local": "Valencia",
+        "visitante": "Espanyol"
+      },
+      {
+        "partido": 3,
+        "local": "Osasuna",
+        "visitante": "Villarreal"
+      },
+      {
+        "partido": 4,
+        "local": "Barcelona",
+        "visitante": "R.Sociedad"
+      },
+      {
+        "partido": 5,
+        "local": "Rayo",
+        "visitante": "Málaga"
+      },
+      {
+        "partido": 6,
+        "local": "Celta",
+        "visitante": "At.Madrid"
+      },
+      {
+        "partido": 7,
+        "local": "Alavés",
+        "visitante": "Elche"
+      },
+      {
+        "partido": 8,
+        "local": "Deportivo",
+        "visitante": "R.Madrid"
+      },
+      {
+        "partido": 9,
+        "local": "Burgos",
+        "visitante": "Girona"
+      },
+      {
+        "partido": 10,
+        "local": "Castellón",
+        "visitante": "Granada"
+      },
+      {
+        "partido": 11,
+        "local": "Ceuta",
+        "visitante": "Eibar"
+      },
+      {
+        "partido": 12,
+        "local": "Sabadell",
+        "visitante": "Las Palmas"
+      },
+      {
+        "partido": 13,
+        "local": "Sporting",
+        "visitante": "Leganés"
+      },
+      {
+        "partido": 14,
+        "local": "Tenerife",
+        "visitante": "R.Oviedo"
+      }
+    ],
+    "pleno15": {
+      "local": "Ath.Club",
+      "visitante": "Betis"
+    }
   }
 ]
