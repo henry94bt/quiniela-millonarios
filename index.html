@@ -95,7 +95,7 @@
         font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;
         border:1px solid var(--line);color:var(--muted);background:var(--panel-2)}
   .pick.hit{background:rgba(53,196,107,.16);border-color:rgba(53,196,107,.5);color:var(--s1)}
-  .pick.miss{opacity:.45;text-decoration:line-through}
+  .pick.miss{opacity:.7;text-decoration:line-through}
   .center{text-align:center}
   tr.acuerdo{background:rgba(53,196,107,.06)}
   .tot{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
@@ -115,6 +115,33 @@
   .stat .val{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;margin-top:6px;line-height:1.1}
   .stat .pie{font-size:12px;color:var(--muted);margin-top:4px}
 
+  .encurso{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:20px;padding:14px 18px;
+    background:var(--panel-2);border:1px solid var(--line);border-radius:14px;color:var(--txt);text-decoration:none;font-size:14px}
+  .encurso:hover,.encurso:focus-visible{border-color:var(--s1)}
+  .encurso b{font-size:16px}
+  .quienes{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted)}
+  .quienes .ok{color:var(--txt)}
+  .quienes i{width:11px;height:11px;border-radius:50%;border:2px solid;display:inline-block;margin-right:6px;vertical-align:-1px}
+  .accion{margin-left:auto;color:var(--s1);font-weight:600}
+
+  .dinerotot,.dinero{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline}
+  .dinerotot{color:var(--muted);font-size:14px;padding-bottom:12px}
+  .dinerotot b{font-size:26px;color:var(--txt)}
+  .dinero{border-top:1px solid var(--line);padding:12px 0}
+  .dinero .quien{font-weight:600}
+  .dinero .cuanto{font-weight:700;font-size:17px}
+  .dinero .detalle{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--muted)}
+  .dinero .detalle b{color:var(--txt);font-weight:600}
+  .nota{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+
+  .elige{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .elige h2{margin:0}
+  .mando{display:flex;gap:6px}
+  .mando button,.mando select{height:40px;min-width:40px;border-radius:9px;border:1px solid var(--line);
+    background:var(--panel-2);color:var(--txt);font:600 14px 'Archivo',sans-serif;padding:0 11px;cursor:pointer}
+  .mando button:disabled{opacity:.35;cursor:default}
+  .mando :focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+
   .loading{padding:60px 0;text-align:center;color:var(--muted);font-size:14px}
   footer{margin-top:44px;color:var(--muted);font-size:12px;display:flex;gap:14px;flex-wrap:wrap}
   footer a{color:var(--s1);text-decoration:none}
@@ -122,6 +149,7 @@
     .wrap{padding:18px 13px 56px}
     .biasrow{grid-template-columns:64px 1fr;gap:10px}
     td,th{padding-left:5px;padding-right:5px}
+    .accion{margin-left:0;width:100%}
   }
 </style>
 </head>
@@ -235,6 +263,7 @@ function cargarCarteles() {
       mapa.set(h.jornada, { temporada: h.temporada, partidos: h.partidos || [] });
     });
     if (act) mapa.set(act.jornada, { temporada: act.temporada, partidos: act.partidos || [] });
+    mapa.enCurso = act ? act.jornada : null;
 
     // Resultados que el bot ya ha recogido del marcador al terminar la jornada.
     const resultados = new Map();
@@ -277,7 +306,7 @@ function filasDesdeRespuestas(data, carteles) {
 
     const nombre = String(o.nombre || "").trim().toLowerCase();
     const esResultado = /resultad|oficial|quiniela/.test(nombre);
-    const jugador = PLAYERS.filter(
+    const jugador = nombre && PLAYERS.filter(
       (p) => nombre.indexOf(p.key) !== -1 || p.key.indexOf(nombre) !== -1
     )[0];
     if (!esResultado && !jugador) return;
@@ -343,7 +372,7 @@ function parseRows(raw) {
 }
 
 /* ---------- agregación ---------- */
-function buildStats(rows, plenosPorJornada, resultadosPleno, escrutinioPorJornada) {
+function buildStats(rows, plenosPorJornada, resultadosPleno, escrutinioPorJornada, enCurso) {
   const plenos = plenosPorJornada || new Map();
   const plenoOficialDe = resultadosPleno || new Map();
   const escrutinio = escrutinioPorJornada || new Map();
@@ -362,7 +391,7 @@ function buildStats(rows, plenosPorJornada, resultadosPleno, escrutinioPorJornad
     if (aciertos === 14) {
       return plenoPropio && plenoOficial && plenoPropio === plenoOficial ? "15" : "14";
     }
-    if (aciertos === 13 || aciertos === 12 || aciertos === 11) return String(aciertos);
+    if (aciertos >= 10 && aciertos <= 13) return String(aciertos);
     return null;
   }
 
@@ -406,16 +435,19 @@ function buildStats(rows, plenosPorJornada, resultadosPleno, escrutinioPorJornad
   const jugadas = jornadas.filter((j) => j.played);
 
   const table = PLAYERS.map((pl) => {
-    let aciertos = 0, posibles = 0, best = null, dinero = 0, premios = 0, pendiente = false;
+    let aciertos = 0, posibles = 0, best = null, dinero = 0;
+    const premios = [];
     jugadas.forEach((j) => {
       aciertos += j.scores[pl.key];
       posibles += j.nPlayed;
       if (best === null || j.scores[pl.key] > best.n) best = { n: j.scores[pl.key], jornada: j.jornada };
       const d = j.dinero[pl.key];
       if (d && d.categoria) {
-        premios++;
+        // Con muchos acertantes una categoría puede no pagar nada (J17, con 11).
+        if (d.pendiente || d.premio > 0) {
+          premios.push({ jornada: j.jornada, categoria: d.categoria, premio: d.premio, pendiente: d.pendiente });
+        }
         dinero += d.premio || 0;
-        if (d.pendiente) pendiente = true;
       }
     });
     const bias = { "1": 0, "X": 0, "2": 0 };
@@ -434,13 +466,11 @@ function buildStats(rows, plenosPorJornada, resultadosPleno, escrutinioPorJornad
       media: jugadas.length ? aciertos / jugadas.length : 0,
       dinero,
       premios,
-      dineroPendiente: pendiente,
     };
   }).sort((a, b) => b.aciertos - a.aciertos || b.pct - a.pct);
 
   const dineroTable = [...table].sort((a, b) => b.dinero - a.dinero);
   const dineroTotal = table.reduce((acc, p) => acc + p.dinero, 0);
-  const dineroPendiente = table.some((p) => p.dineroPendiente);
 
   // sesgo real de los resultados, como referencia
   const realBias = { "1": 0, "X": 0, "2": 0 };
@@ -518,20 +548,41 @@ function buildStats(rows, plenosPorJornada, resultadosPleno, escrutinioPorJornad
 
   const stats = { ganadas, racha, porSigno, pares, siempre1, mayoria, nPartidos };
 
-  const pendiente = jornadas.find((j) => !j.played) || null;
+  // La jornada en curso la dice jornada.json; una vieja sin resultado no cuenta.
+  const pendiente = (enCurso ? jornadas.find((j) => j.jornada === enCurso && !j.played)
+    : jornadas.find((j) => !j.played)) || null;
   const ultimo = jugadas.length ? jugadas[jugadas.length - 1] : null;
   const temporada = (ultimo && ultimo.temporada) || (jornadas[0] && jornadas[0].temporada) || "";
 
   return {
     jornadas, jugadas, table, realBias, realN, cumul, pendiente, ultimo, temporada, stats,
-    dineroTable, dineroTotal, dineroPendiente,
+    dineroTable, dineroTotal,
   };
 }
 
 /* ============================ CHARTS (SVG a mano) ============================ */
 
+/* En el móvil el SVG se dibuja más estrecho, para que el texto no encoja. */
+function useEstrecho() {
+  const mq = React.useMemo(() => window.matchMedia("(max-width:560px)"), []);
+  const [si, setSi] = React.useState(mq.matches);
+  React.useEffect(() => {
+    const f = () => setSi(mq.matches);
+    mq.addEventListener("change", f);
+    return () => mq.removeEventListener("change", f);
+  }, [mq]);
+  return si;
+}
+
+/* Etiquetas del eje: la última siempre, y las demás sin chocar con ella. */
+function conEtiqueta(i, n, max) {
+  const paso = Math.ceil(n / max);
+  return i === n - 1 || (i % paso === 0 && n - 1 - i >= paso * 0.7);
+}
+
 function LineChart({ labels, series, maxHint }) {
-  const W = 720, H = 300, PL = 44, PR = 16, PT = 14, PB = 34;
+  const estrecho = useEstrecho();
+  const W = estrecho ? 340 : 720, H = estrecho ? 230 : 300, PL = 38, PR = 36, PT = 14, PB = 34;
   const n = labels.length;
   if (n === 0) return <Empty />;
   const maxV = Math.max(maxHint || 0, ...series.map((s) => Math.max(...s.values, 0)), 1);
@@ -542,6 +593,14 @@ function LineChart({ labels, series, maxHint }) {
   const ticks = [];
   for (let v = 0; v <= top + 0.001; v += step) ticks.push(v);
 
+  // Los totales del final se separan si caen uno encima de otro.
+  const finY = {};
+  let tope = -Infinity;
+  [...series].sort((a, b) => b.values[n - 1] - a.values[n - 1]).forEach((s) => {
+    tope = Math.max(y(s.values[n - 1]) + 4, tope + 13);
+    finY[s.name] = tope;
+  });
+
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Evolución acumulada de aciertos">
       {ticks.map((t) => (
@@ -551,7 +610,7 @@ function LineChart({ labels, series, maxHint }) {
         </g>
       ))}
       {labels.map((l, i) => (
-        (n <= 14 || i % Math.ceil(n / 14) === 0 || i === n - 1) &&
+        conEtiqueta(i, n, estrecho ? 6 : 14) &&
         <text key={i} className="axis" x={x(i)} y={H - PB + 20} textAnchor="middle">J{l}</text>
       ))}
       {series.map((s) => (
@@ -562,10 +621,10 @@ function LineChart({ labels, series, maxHint }) {
             strokeLinejoin="round" strokeLinecap="round"
           />
           {s.values.map((v, i) => (
-            <circle key={i} cx={x(i)} cy={y(v)} r={n > 20 ? 2 : 3.5} fill="#0C1512" stroke={s.color} strokeWidth="2" />
+            <circle key={i} cx={x(i)} cy={y(v)} r={estrecho ? 0 : n > 20 ? 2 : 3.5} fill="#0C1512" stroke={s.color} strokeWidth="2" />
           ))}
           {n > 0 && (
-            <text className="axis" x={x(n - 1) + 8} y={y(s.values[n - 1]) + 4} fill={s.color} style={{ fontWeight: 700 }}>
+            <text className="axis" x={x(n - 1) + 8} y={finY[s.name]} style={{ fontWeight: 700, fill: s.color }}>
               {s.values[n - 1]}
             </text>
           )}
@@ -576,7 +635,8 @@ function LineChart({ labels, series, maxHint }) {
 }
 
 function GroupedBars({ labels, series }) {
-  const W = 720, H = 260, PL = 34, PR = 12, PT = 12, PB = 30;
+  const estrecho = useEstrecho();
+  const W = estrecho ? 340 : 720, H = estrecho ? 200 : 260, PL = 28, PR = 6, PT = 12, PB = 30;
   const n = labels.length;
   if (n === 0) return <Empty />;
   const maxV = Math.max(...series.map((s) => Math.max(...s.values, 0)), 1);
@@ -585,7 +645,7 @@ function GroupedBars({ labels, series }) {
   const y = (v) => H - PB - (v / top) * (H - PT - PB);
   const bandW = (W - PL - PR) / n;
   const gap = Math.min(6, bandW * 0.08);
-  const barW = Math.max(2, (bandW - gap * 2) / series.length - 2);
+  const barW = Math.max(1.5, (bandW - gap * 2) / series.length - (estrecho ? 0.5 : 2));
   const ticks = [];
   for (let v = 0; v <= top + 0.001; v += step) ticks.push(v);
 
@@ -605,11 +665,11 @@ function GroupedBars({ labels, series }) {
               const v = s.values[i] || 0;
               const h = Math.max(0, H - PB - y(v));
               return (
-                <rect key={s.name} x={bx + si * (barW + 2)} y={y(v)} width={barW} height={h}
+                <rect key={s.name} x={bx + si * (barW + (estrecho ? 0.5 : 2))} y={y(v)} width={barW} height={h}
                       rx={Math.min(3, barW / 2)} fill={s.color} opacity="0.9" />
               );
             })}
-            {(n <= 14 || i % Math.ceil(n / 14) === 0 || i === n - 1) &&
+            {conEtiqueta(i, n, estrecho ? 6 : 14) &&
               <text className="axis" x={PL + i * bandW + bandW / 2} y={H - PB + 18} textAnchor="middle">J{l}</text>}
           </g>
         );
@@ -630,6 +690,30 @@ const Empty = () => <div style={{ color: "#7E9990", fontSize: 13, padding: "26px
 
 /* ============================ UI ============================ */
 
+/* Quién ha mandado ya su apuesta de la jornada en curso. */
+function EnCurso({ jornada, j }) {
+  const lista = PLAYERS.map((p) => ({
+    ...p, lista: !!j && j.partidos.length === 14 && j.partidos.every((pt) => pt[p.key]),
+  }));
+  const faltan = lista.filter((p) => !p.lista).map((p) => p.name);
+  const nombres = faltan.length > 1 ? faltan.slice(0, -1).join(", ") + " y " + faltan[faltan.length - 1] : faltan[0];
+  return (
+    <a className="encurso" href="boleto.html">
+      <b>Jornada {jornada}</b>
+      <span className="quienes">
+        {lista.map((p) => (
+          <span key={p.key} className={p.lista ? "ok" : ""}>
+            <i style={{ borderColor: p.color, background: p.lista ? p.color : "transparent" }} />{p.name}
+          </span>
+        ))}
+      </span>
+      <span className="accion">
+        {faltan.length ? `Falta${faltan.length > 1 ? "n" : ""} ${nombres} · rellenar →` : "Están las tres · ver para echarla →"}
+      </span>
+    </a>
+  );
+}
+
 function RankCard({ p, i }) {
   const pos = ["Líder", "2º", "3º"][i] || `${i + 1}º`;
   return (
@@ -648,17 +732,29 @@ function RankCard({ p, i }) {
 
 const fmtEuros = (n) => n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 
-function DineroCard({ p, i }) {
-  const pos = ["Líder", "2º", "3º"][i] || `${i + 1}º`;
+function Dinero({ st }) {
   return (
-    <div className="card rank" style={{ "--accent": p.color }}>
-      <div className="pos">{pos}</div>
-      <div className="who"><span className="dot" style={{ background: p.color }} />{p.name}</div>
-      <div className="big mono">{fmtEuros(p.dinero)}</div>
-      <div className="metaline">
-        <span>Premios <b className="mono">{p.premios}</b></span>
-        {p.dineroPendiente && <span>Falta escrutinio</span>}
+    <div className="panel">
+      <div className="dinerotot">
+        <span>Entre los tres</span>
+        <b className="mono">{fmtEuros(st.dineroTotal)}</b>
       </div>
+      {st.dineroTable.map((p) => (
+        <div key={p.key} className="dinero">
+          <div className="quien"><span className="dot" style={{ background: p.color }} /> {p.name}</div>
+          <div className="mono cuanto">{fmtEuros(p.dinero)}</div>
+          <div className="detalle">
+            {p.premios.length === 0 ? "Sin premios todavía"
+              : p.premios.map((x) => (
+                <span key={x.jornada}>
+                  J{x.jornada} · {x.categoria === "15" ? "14 y el pleno" : x.categoria + " aciertos"} ·{" "}
+                  <b>{x.pendiente ? "falta el importe" : fmtEuros(x.premio)}</b>
+                </span>
+              ))}
+          </div>
+        </div>
+      ))}
+      <p className="nota">Lo que habría cobrado cada boleto por separado, desde 10 aciertos. No descuenta lo jugado.</p>
     </div>
   );
 }
@@ -718,7 +814,7 @@ function LastTicket({ j }) {
               </td>
               {PLAYERS.map((pl) => {
                 const v = p[pl.key];
-                const cls = !v ? "pick" : v === p.resultado ? "pick hit" : "pick miss";
+                const cls = !v || !p.resultado ? "pick" : v === p.resultado ? "pick hit" : "pick miss";
                 return <td key={pl.key} className="center"><span className={cls}>{v || "·"}</span></td>;
               })}
             </tr>
@@ -839,8 +935,9 @@ function Legend({ items }) {
 function App() {
   const [state, setState] = React.useState({
     status: "loading", rows: [], plenos: new Map(), resultadosPleno: new Map(),
-    escrutinio: new Map(), demo: false, error: "",
+    escrutinio: new Map(), enCurso: null, demo: false, error: "",
   });
+  const [elegida, setElegida] = React.useState(null);
 
   React.useEffect(() => {
     // Las apuestas salen de la hoja del formulario; los partidos y los
@@ -853,6 +950,7 @@ function App() {
             status: "ready", rows: filas, plenos,
             resultadosPleno: carteles.resultadosPleno || new Map(),
             escrutinio: carteles.escrutinio || new Map(),
+            enCurso: carteles.enCurso,
             demo: false, error: "",
           });
         } else seguirConLoAntiguo();
@@ -897,7 +995,7 @@ function App() {
     return <div className="wrap"><div className="loading">Cargando quiniela…</div></div>;
   }
 
-  const st = buildStats(state.rows, state.plenos, state.resultadosPleno, state.escrutinio);
+  const st = buildStats(state.rows, state.plenos, state.resultadosPleno, state.escrutinio, state.enCurso);
   const labels = st.jugadas.map((j) => j.jornada);
   const cumulSeries = PLAYERS.map((p) => ({ name: p.name, color: p.color, values: st.cumul[p.key] }));
   const perJornada = PLAYERS.map((p) => ({
@@ -906,7 +1004,8 @@ function App() {
   const legend = PLAYERS.map((p) => ({ label: p.name, color: p.color }));
   // Mientras no se haya jugado nada, en vez de un hueco enseñamos el boleto de
   // la jornada en curso, que es lo único que hay.
-  const boleto = st.ultimo || st.pendiente;
+  const boleto = st.jornadas.find((j) => j.jornada === elegida) || st.ultimo || st.pendiente;
+  const iBoleto = st.jornadas.indexOf(boleto);
 
   return (
     <div className="wrap">
@@ -915,7 +1014,7 @@ function App() {
         <div className="sub">
           {st.temporada ? st.temporada + " · " : ""}
           {st.jugadas.length} jornada{st.jugadas.length === 1 ? "" : "s"} jugada{st.jugadas.length === 1 ? "" : "s"}
-          {st.pendiente ? ` · J${st.pendiente.jornada} pendiente` : ""}
+          {state.enCurso ? ` · en juego la J${state.enCurso}` : ""}
         </div>
       </header>
 
@@ -934,6 +1033,10 @@ function App() {
         </div>
       )}
 
+      {state.enCurso && (
+        <EnCurso jornada={state.enCurso} j={st.jornadas.find((x) => x.jornada === state.enCurso)} />
+      )}
+
       {st.jugadas.length > 0 && (
         <div className="grid cards">
           {st.table.map((p, i) => <RankCard key={p.key} p={p} i={i} />)}
@@ -942,21 +1045,7 @@ function App() {
 
       <section>
         <h2>Dinero ganado</h2>
-        <div className="panel" style={{ marginBottom: 14 }}>
-          <div className="metaline" style={{ marginTop: 0, fontSize: 13.5 }}>
-            <span>Entre los tres, hasta ahora</span>
-            <b className="mono" style={{ fontSize: 17, color: "var(--txt)" }}>{fmtEuros(st.dineroTotal)}</b>
-          </div>
-        </div>
-        {st.dineroPendiente && (
-          <div className="banner" style={{ marginTop: 0, marginBottom: 14 }}>
-            Hay una categoría ganada esta temporada cuyo escrutinio (el importe oficial del premio)
-            todavía no se ha publicado. El bot lo añade solo en cuanto SELAE lo saca.
-          </div>
-        )}
-        <div className="grid cards">
-          {st.dineroTable.map((p, i) => <DineroCard key={p.key} p={p} i={i} />)}
-        </div>
+        <Dinero st={st} />
       </section>
 
       {st.jugadas.length > 0 && (
@@ -1008,10 +1097,21 @@ function App() {
       )}
 
       <section>
-        <h2>
-          {st.ultimo ? `Último boleto · J${st.ultimo.jornada}`
-            : boleto ? `Boleto de la jornada · J${boleto.jornada}` : "Último boleto"}
-        </h2>
+        <div className="elige">
+          <h2>{boleto && boleto === st.ultimo ? "Último boleto" : "Boleto"}</h2>
+          {boleto && (
+            <div className="mando">
+              <button aria-label="Jornada anterior" disabled={iBoleto <= 0}
+                      onClick={() => setElegida(st.jornadas[iBoleto - 1].jornada)}>←</button>
+              <select aria-label="Elegir jornada" value={boleto.jornada}
+                      onChange={(e) => setElegida(Number(e.target.value))}>
+                {[...st.jornadas].reverse().map((j) => <option key={j.jornada} value={j.jornada}>Jornada {j.jornada}</option>)}
+              </select>
+              <button aria-label="Jornada siguiente" disabled={iBoleto >= st.jornadas.length - 1}
+                      onClick={() => setElegida(st.jornadas[iBoleto + 1].jornada)}>→</button>
+            </div>
+          )}
+        </div>
         <LastTicket j={boleto} />
       </section>
 

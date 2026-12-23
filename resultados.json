@@ -2,7 +2,8 @@
   {
     "temporada": "2025-2026",
     "jornada": 76,
-    "signos": "2,2,1,2,2,X,1,2,2,1,2,2,1,X"
+    "signos": "2,2,1,2,2,X,1,2,2,1,2,2,1,X",
+    "pleno": "1-0"
   },
   {
     "temporada": "2026-2027",
@@ -20,13 +21,13 @@
     "temporada": "2026-2027",
     "jornada": 3,
     "signos": "1,1,2,1,1,2,1,2,X,2,1,1,1,1",
-    "pleno": ""
+    "pleno": "M-2"
   },
   {
     "temporada": "2026-2027",
     "jornada": 4,
     "signos": "1,1,2,2,1,X,X,X,2,1,2,2,1,X",
-    "pleno": ""
+    "pleno": "1-1"
   },
   {
     "temporada": "2026-2027",
@@ -39,6 +40,12 @@
     "jornada": 6,
     "signos": "X,2,2,1,1,1,2,2,1,2,1,1,2,1",
     "pleno": "0-M"
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 7,
+    "signos": "1,2,2,1,2,1,1,1,1,2,2,2,2,2",
+    "pleno": "1-M"
   },
   {
     "temporada": "2026-2027",
@@ -80,7 +87,7 @@
     "temporada": "2026-2027",
     "jornada": 14,
     "signos": "2,X,2,X,1,2,1,X,2,1,1,1,2,1",
-    "pleno": ""
+    "pleno": "1-1"
   },
   {
     "temporada": "2026-2027",
@@ -93,6 +100,12 @@
     "jornada": 16,
     "signos": "2,2,1,1,X,1,1,X,X,X,1,1,X,1",
     "pleno": "1-2"
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 17,
+    "signos": "2,2,1,2,2,2,2,2,2,2,2,X,2,2",
+    "pleno": "2-M"
   },
   {
     "temporada": "2026-2027",
@@ -110,7 +123,7 @@
     "temporada": "2026-2027",
     "jornada": 20,
     "signos": "2,X,2,2,1,X,1,2,2,2,X,X,2,1",
-    "pleno": ""
+    "pleno": "1-2"
   },
   {
     "temporada": "2026-2027",
@@ -140,7 +153,7 @@
     "temporada": "2026-2027",
     "jornada": 25,
     "signos": "2,2,2,2,X,2,2,2,1,1,1,1,X,1",
-    "pleno": ""
+    "pleno": "0-0"
   },
   {
     "temporada": "2026-2027",
@@ -164,7 +177,7 @@
     "temporada": "2026-2027",
     "jornada": 29,
     "signos": "X,1,2,X,X,X,1,X,2,1,2,2,X,1",
-    "pleno": ""
+    "pleno": "M-0"
   },
   {
     "temporada": "2026-2027",
@@ -176,6 +189,6 @@
     "temporada": "2026-2027",
     "jornada": 31,
     "signos": "1,2,2,1,1,2,1,2,1,1,2,1,1,X",
-    "pleno": ""
+    "pleno": "2-1"
   }
 ]

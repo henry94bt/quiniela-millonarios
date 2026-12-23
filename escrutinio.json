@@ -1,1 +1,962 @@
-[]
+[
+  {
+    "temporada": "2025-2026",
+    "jornada": 76,
+    "categorias": {
+      "10": {
+        "acertantes": 2203,
+        "premio": 20.79
+      },
+      "11": {
+        "acertantes": 264,
+        "premio": 144.57
+      },
+      "12": {
+        "acertantes": 26,
+        "premio": 1467.94
+      },
+      "13": {
+        "acertantes": 1,
+        "premio": 38166.41
+      },
+      "14": {
+        "acertantes": 0,
+        "premio": 0
+      },
+      "15": {
+        "acertantes": 0,
+        "premio": 0
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 1,
+    "categorias": {
+      "10": {
+        "acertantes": 13646,
+        "premio": 11.26
+      },
+      "11": {
+        "acertantes": 2338,
+        "premio": 54.78
+      },
+      "12": {
+        "acertantes": 287,
+        "premio": 446.23
+      },
+      "13": {
+        "acertantes": 15,
+        "premio": 8537.95
+      },
+      "14": {
+        "acertantes": 1,
+        "premio": 226571.55
+      },
+      "15": {
+        "acertantes": 0,
+        "premio": 0
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 2,
+    "categorias": {
+      "10": {
+        "acertantes": 25547,
+        "premio": 8.62
+      },
+      "11": {
+        "acertantes": 4222,
+        "premio": 43.47
+      },
+      "12": {
+        "acertantes": 448,
+        "premio": 409.7
+      },
+      "13": {
+        "acertantes": 28,
+        "premio": 6555.18
+      },
+      "14": {
+        "acertantes": 1,
+        "premio": 321250.4
+      },
+      "15": {
+        "acertantes": 0,
+        "premio": 0
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 3,
+    "categorias": {
+      "10": {
+        "acertantes": 100155,
+        "premio": 2.32
+      },
+      "11": {
+        "acertantes": 23645,
+        "premio": 8.2
+      },
+      "12": {
+        "acertantes": 3600,
+        "premio": 53.87
+      },
+      "13": {
+        "acertantes": 339,
+        "premio": 572.09
+      },
+      "14": {
+        "acertantes": 10,
+        "premio": 41098.93
+      },
+      "15": {
+        "acertantes": 0,
+        "premio": 0
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 4,
+    "categorias": {
+      "10": {
+        "acertantes": 80069,
+        "premio": 3.4
+      },
+      "11": {
+        "acertantes": 13396,
+        "premio": 16.94
+      },
+      "12": {
+        "acertantes": 1310,
+        "premio": 173.25
+      },
+      "13": {
+        "acertantes": 57,
+        "premio": 3981.76
+      },
+      "14": {
+        "acertantes": 2,
+        "premio": 201672.8
+      },
+      "15": {
+        "acertantes": 1,
+        "premio": 908860.38
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 5,
+    "categorias": {
+      "10": {
+        "acertantes": 242826,
+        "premio": 0
+      },
+      "11": {
+        "acertantes": 122674,
+        "premio": 0
+      },
+      "12": {
+        "acertantes": 35065,
+        "premio": 4.26
+      },
+      "13": {
+        "acertantes": 5345,
+        "premio": 13.96
+      },
+      "14": {
+        "acertantes": 270,
+        "premio": 589.67
+      },
+      "15": {
+        "acertantes": 74,
+        "premio": 1008.51
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 6,
+    "categorias": {
+      "10": {
+        "acertantes": 67270,
+        "premio": 3.26
+      },
+      "11": {
+        "acertantes": 13433,
+        "premio": 13.59
+      },
+      "12": {
+        "acertantes": 1753,
+        "premio": 104.15
+      },
+      "13": {
+        "acertantes": 137,
+        "premio": 1332.61
+      },
+      "14": {
+        "acertantes": 6,
+        "premio": 59930.46
+      },
+      "15": {
+        "acertantes": 0,
+        "premio": 0
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 7,
+    "categorias": {
+      "10": {
+        "acertantes": 18900,
+        "premio": 6.3
+      },
+      "11": {
+        "acertantes": 3901,
+        "premio": 25.44
+      },
+      "12": {
+        "acertantes": 553,
+        "premio": 179.46
+      },
+      "13": {
+        "acertantes": 42,
+        "premio": 2362.84
+      },
+      "14": {
+        "acertantes": 1,
+        "premio": 177368.29
+      },
+      "15": {
+        "acertantes": 0,
+        "premio": 0
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 8,
+    "categorias": {
+      "10": {
+        "acertantes": 232667,
+        "premio": 0
+      },
+      "11": {
+        "acertantes": 57693,
+        "premio": 4.92
+      },
+      "12": {
+        "acertantes": 8758,
+        "premio": 32.39
+      },
+      "13": {
+        "acertantes": 723,
+        "premio": 392.32
+      },
+      "14": {
+        "acertantes": 22,
+        "premio": 27505.25
+      },
+      "15": {
+        "acertantes": 1,
+        "premio": 2762202.31
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 9,
+    "categorias": {
+      "10": {
+        "acertantes": 4639,
+        "premio": 28.19
+      },
+      "11": {
+        "acertantes": 648,
+        "premio": 168.19
+      },
+      "12": {
+        "acertantes": 53,
+        "premio": 2056.38
+      },
+      "13": {
+        "acertantes": 2,
+        "premio": 51595.23
+      },
+      "14": {
+        "acertantes": 0,
+        "premio": 0
+      },
+      "15": {
+        "acertantes": 0,
+        "premio": 0
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 10,
+    "categorias": {
+      "10": {
+        "acertantes": 22173,
+        "premio": 2.96
+      },
+      "11": {
+        "acertantes": 3777,
+        "premio": 14.47
+      },
+      "12": {
+        "acertantes": 395,
+        "premio": 138.4
+      },
+      "13": {
+        "acertantes": 22,
+        "premio": 2484.82
+      },
+      "14": {
+        "acertantes": 0,
+        "premio": 0
+      },
+      "15": {
+        "acertantes": 0,
+        "premio": 0
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 11,
+    "categorias": {
+      "10": {
+        "acertantes": 37694,
+        "premio": 3.49
+      },
+      "11": {
+        "acertantes": 7944,
+        "premio": 13.82
+      },
+      "12": {
+        "acertantes": 989,
+        "premio": 110.97
+      },
+      "13": {
+        "acertantes": 62,
+        "premio": 1770.2
+      },
+      "14": {
+        "acertantes": 1,
+        "premio": 195310.5
+      },
+      "15": {
+        "acertantes": 0,
+        "premio": 0
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 12,
+    "categorias": {
+      "10": {
+        "acertantes": 240653,
+        "premio": 0
+      },
+      "11": {
+        "acertantes": 67200,
+        "premio": 3.91
+      },
+      "12": {
+        "acertantes": 11292,
+        "premio": 23.25
+      },
+      "13": {
+        "acertantes": 1033,
+        "premio": 254.13
+      },
+      "14": {
+        "acertantes": 32,
+        "premio": 17500.75
+      },
+      "15": {
+        "acertantes": 0,
+        "premio": 0
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 13,
+    "categorias": {
+      "10": {
+        "acertantes": 22828,
+        "premio": 3.93
+      },
+      "11": {
+        "acertantes": 3191,
+        "premio": 23.43
+      },
+      "12": {
+        "acertantes": 232,
+        "premio": 322.21
+      },
+      "13": {
+        "acertantes": 11,
+        "premio": 6795.61
+      },
+      "14": {
+        "acertantes": 0,
+        "premio": 0
+      },
+      "15": {
+        "acertantes": 0,
+        "premio": 0
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 14,
+    "categorias": {
+      "10": {
+        "acertantes": 371994,
+        "premio": 0
+      },
+      "11": {
+        "acertantes": 117869,
+        "premio": 2.22
+      },
+      "12": {
+        "acertantes": 20502,
+        "premio": 12.76
+      },
+      "13": {
+        "acertantes": 1583,
+        "premio": 165.26
+      },
+      "14": {
+        "acertantes": 50,
+        "premio": 11162.13
+      },
+      "15": {
+        "acertantes": 18,
+        "premio": 72622.5
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 15,
+    "categorias": {
+      "10": {
+        "acertantes": 116614,
+        "premio": 0
+      },
+      "11": {
+        "acertantes": 28057,
+        "premio": 3.05
+      },
+      "12": {
+        "acertantes": 3889,
+        "premio": 22.02
+      },
+      "13": {
+        "acertantes": 220,
+        "premio": 389.2
+      },
+      "14": {
+        "acertantes": 4,
+        "premio": 44532.92
+      },
+      "15": {
+        "acertantes": 0,
+        "premio": 0
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 16,
+    "categorias": {
+      "10": {
+        "acertantes": 186259,
+        "premio": 1.63
+      },
+      "11": {
+        "acertantes": 45227,
+        "premio": 5.61
+      },
+      "12": {
+        "acertantes": 6862,
+        "premio": 36.94
+      },
+      "13": {
+        "acertantes": 557,
+        "premio": 455.12
+      },
+      "14": {
+        "acertantes": 15,
+        "premio": 36053.45
+      },
+      "15": {
+        "acertantes": 0,
+        "premio": 0
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 17,
+    "categorias": {
+      "10": {
+        "acertantes": 146321,
+        "premio": 0
+      },
+      "11": {
+        "acertantes": 112273,
+        "premio": 0
+      },
+      "12": {
+        "acertantes": 65388,
+        "premio": 1.38
+      },
+      "13": {
+        "acertantes": 9696,
+        "premio": 4.65
+      },
+      "14": {
+        "acertantes": 319,
+        "premio": 301.69
+      },
+      "15": {
+        "acertantes": 18,
+        "premio": 2506.22
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 18,
+    "categorias": {
+      "10": {
+        "acertantes": 321020,
+        "premio": 0
+      },
+      "11": {
+        "acertantes": 91671,
+        "premio": 2.94
+      },
+      "12": {
+        "acertantes": 16798,
+        "premio": 16.02
+      },
+      "13": {
+        "acertantes": 1867,
+        "premio": 144.12
+      },
+      "14": {
+        "acertantes": 96,
+        "premio": 5979.25
+      },
+      "15": {
+        "acertantes": 26,
+        "premio": 74680.41
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 19,
+    "categorias": {
+      "10": {
+        "acertantes": 152115,
+        "premio": 0
+      },
+      "11": {
+        "acertantes": 45070,
+        "premio": 1.88
+      },
+      "12": {
+        "acertantes": 7285,
+        "premio": 11.6
+      },
+      "13": {
+        "acertantes": 534,
+        "premio": 158.26
+      },
+      "14": {
+        "acertantes": 18,
+        "premio": 10016.02
+      },
+      "15": {
+        "acertantes": 2,
+        "premio": 41804.06
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 20,
+    "categorias": {
+      "10": {
+        "acertantes": 89116,
+        "premio": 3.41
+      },
+      "11": {
+        "acertantes": 17496,
+        "premio": 14.48
+      },
+      "12": {
+        "acertantes": 2301,
+        "premio": 110.13
+      },
+      "13": {
+        "acertantes": 185,
+        "premio": 1369.75
+      },
+      "14": {
+        "acertantes": 6,
+        "premio": 80079.2
+      },
+      "15": {
+        "acertantes": 1,
+        "premio": 1326389.24
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 21,
+    "categorias": {
+      "10": {
+        "acertantes": 21762,
+        "premio": 6.56
+      },
+      "11": {
+        "acertantes": 3831,
+        "premio": 31.05
+      },
+      "12": {
+        "acertantes": 459,
+        "premio": 259.19
+      },
+      "13": {
+        "acertantes": 40,
+        "premio": 2974.17
+      },
+      "14": {
+        "acertantes": 4,
+        "premio": 58759.21
+      },
+      "15": {
+        "acertantes": 0,
+        "premio": 0
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 22,
+    "categorias": {
+      "10": {
+        "acertantes": 155685,
+        "premio": 0
+      },
+      "11": {
+        "acertantes": 90814,
+        "premio": 0
+      },
+      "12": {
+        "acertantes": 30425,
+        "premio": 3.07
+      },
+      "13": {
+        "acertantes": 4832,
+        "premio": 9.65
+      },
+      "14": {
+        "acertantes": 267,
+        "premio": 372.67
+      },
+      "15": {
+        "acertantes": 14,
+        "premio": 3331.61
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 23,
+    "categorias": {
+      "10": {
+        "acertantes": 455229,
+        "premio": 0
+      },
+      "11": {
+        "acertantes": 148971,
+        "premio": 1.48
+      },
+      "12": {
+        "acertantes": 28917,
+        "premio": 7.63
+      },
+      "13": {
+        "acertantes": 3105,
+        "premio": 71.02
+      },
+      "14": {
+        "acertantes": 152,
+        "premio": 3095.06
+      },
+      "15": {
+        "acertantes": 30,
+        "premio": 14696.74
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 24,
+    "categorias": {
+      "10": {
+        "acertantes": 51581,
+        "premio": 1.83
+      },
+      "11": {
+        "acertantes": 10111,
+        "premio": 7.81
+      },
+      "12": {
+        "acertantes": 1438,
+        "premio": 54.89
+      },
+      "13": {
+        "acertantes": 147,
+        "premio": 536.94
+      },
+      "14": {
+        "acertantes": 11,
+        "premio": 15307.72
+      },
+      "15": {
+        "acertantes": 1,
+        "premio": 71144.36
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 25,
+    "categorias": {
+      "10": {
+        "acertantes": 157850,
+        "premio": 1.85
+      },
+      "11": {
+        "acertantes": 28845,
+        "premio": 8.42
+      },
+      "12": {
+        "acertantes": 2580,
+        "premio": 94.12
+      },
+      "13": {
+        "acertantes": 87,
+        "premio": 2791.2
+      },
+      "14": {
+        "acertantes": 0,
+        "premio": 0
+      },
+      "15": {
+        "acertantes": 0,
+        "premio": 0
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 26,
+    "categorias": {
+      "10": {
+        "acertantes": 145706,
+        "premio": 0
+      },
+      "11": {
+        "acertantes": 55696,
+        "premio": 0
+      },
+      "12": {
+        "acertantes": 12143,
+        "premio": 8.75
+      },
+      "13": {
+        "acertantes": 1167,
+        "premio": 45.54
+      },
+      "14": {
+        "acertantes": 31,
+        "premio": 3657.33
+      },
+      "15": {
+        "acertantes": 4,
+        "premio": 13286.41
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 27,
+    "categorias": {
+      "10": {
+        "acertantes": 64580,
+        "premio": 4.41
+      },
+      "11": {
+        "acertantes": 11639,
+        "premio": 20.38
+      },
+      "12": {
+        "acertantes": 1280,
+        "premio": 185.31
+      },
+      "13": {
+        "acertantes": 77,
+        "premio": 3080.41
+      },
+      "14": {
+        "acertantes": 0,
+        "premio": 0
+      },
+      "15": {
+        "acertantes": 0,
+        "premio": 0
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 28,
+    "categorias": {
+      "10": {
+        "acertantes": 6260,
+        "premio": 12.11
+      },
+      "11": {
+        "acertantes": 951,
+        "premio": 66.44
+      },
+      "12": {
+        "acertantes": 99,
+        "premio": 638.2
+      },
+      "13": {
+        "acertantes": 7,
+        "premio": 9026
+      },
+      "14": {
+        "acertantes": 0,
+        "premio": 0
+      },
+      "15": {
+        "acertantes": 0,
+        "premio": 0
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 29,
+    "categorias": {
+      "10": {
+        "acertantes": 303875,
+        "premio": 0
+      },
+      "11": {
+        "acertantes": 86815,
+        "premio": 3.11
+      },
+      "12": {
+        "acertantes": 14926,
+        "premio": 18.07
+      },
+      "13": {
+        "acertantes": 1294,
+        "premio": 208.38
+      },
+      "14": {
+        "acertantes": 53,
+        "premio": 10853.79
+      },
+      "15": {
+        "acertantes": 15,
+        "premio": 119697.6
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 30,
+    "categorias": {
+      "10": {
+        "acertantes": 94556,
+        "premio": 0
+      },
+      "11": {
+        "acertantes": 21321,
+        "premio": 2.64
+      },
+      "12": {
+        "acertantes": 2222,
+        "premio": 25.3
+      },
+      "13": {
+        "acertantes": 120,
+        "premio": 468.49
+      },
+      "14": {
+        "acertantes": 4,
+        "premio": 29983.56
+      },
+      "15": {
+        "acertantes": 0,
+        "premio": 0
+      }
+    }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 31,
+    "categorias": {
+      "10": {
+        "acertantes": 671942,
+        "premio": 0
+      },
+      "11": {
+        "acertantes": 351731,
+        "premio": 0
+      },
+      "12": {
+        "acertantes": 109637,
+        "premio": 4.34
+      },
+      "13": {
+        "acertantes": 16673,
+        "premio": 14.26
+      },
+      "14": {
+        "acertantes": 929,
+        "premio": 545.82
+      },
+      "15": {
+        "acertantes": 175,
+        "premio": 4702.92
+      }
+    }
+  }
+]

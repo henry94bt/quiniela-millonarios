@@ -89,7 +89,7 @@ Cuatro fuentes, todas accesibles desde un runner:
 - **mundodeportivo.com** → el cartel de la jornada que viene.
 - **dataradar.es** → el marcador, de donde salen los signos al terminar los partidos.
 - **eduardolosilla.es** → el escrutinio (acertantes y premio por categoría) de las
-  jornadas ya cerradas.
+  jornadas ya cerradas, y su combinación ganadora si el marcador se perdió alguna.
 
 La fuente oficial de SELAE (`loteriasyapuestas.es/servicios/fechav3`) sería la ideal,
 pero está detrás de Akamai y se comprobó que devuelve **403** a todo lo que no sea un
@@ -100,12 +100,16 @@ Si un día cambia el HTML de mundodeportivo, el workflow sale **en rojo** y los 
 quedan como estaban, en vez de escribirse basura. El selector está en una línea:
 `<div class="bg-name">`.
 
+La lectura del escrutinio está en `tools/escrutinio.mjs` y se prueba sin red con
+`node --test tests/*.test.mjs`.
+
 ## El dinero
 
 El dashboard suma, para cada uno, lo que su boleto individual habría cobrado en cada
 jornada ya cerrada (14 signos por persona, no una apuesta combinada de los tres): mira
 cuántos de los 14 acertó, si además clavó el Pleno al 15 que él mismo rellenó, y busca el
-importe de esa categoría en `escrutinio.json`.
+importe de esa categoría en `escrutinio.json`. Se cobra desde 10 aciertos. No descuenta lo
+que cuesta jugar.
 
 `escrutinio.json` lo llena `tools/actualizar-jornada.mjs` leyendo
 `eduardolosilla.es/quiniela/ayudas/escrutinio/jornada_N`, pero SELAE tarda unos días en
