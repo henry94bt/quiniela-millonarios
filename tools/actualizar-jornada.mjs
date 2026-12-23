@@ -19,6 +19,7 @@
  */
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { comprobarPagina, extraerCombinacion, extraerEscrutinio } from "./escrutinio.mjs";
 
 const URL_JORNADA = "https://static.quinielista.es/quinielista/jornada_quiniela.json";
 const URL_CARTEL = "https://www.mundodeportivo.com/servicios/quiniela";
@@ -227,75 +228,58 @@ if (partidosM.length !== 14) {
   }
 }
 
-/* ---------- 3. escrutinio (premios en euros) ---------- */
-// eduardolosilla.es publica, para cada jornada, cuántos acertantes hubo y
-// cuánto se lleva cada boleto en las categorías de 15 (14 signos + pleno),
-// 14, 13, 12 y 11 aciertos. Tarda unos días en publicarse tras jugarse la
-// jornada, así que se reintenta en cada pasada hasta que aparezca.
-const CATEGORIAS_PREMIO = ["15", "14", "13", "12", "11"];
-
-function euros(txt) {
-  return Number(String(txt).trim().replace(/\./g, "").replace(",", "."));
-}
-
-/** Aún si la página carga, el escrutinio no está listo hasta que SELAE lo
- *  publica: mientras tanto todas las categorías, incluida la de "10
- *  aciertos" (que con miles de apostantes nunca es cero de verdad), salen a
- *  0. Ese es el aviso de "todavía no": ni se guarda ni se reintenta ya. */
-function extraerEscrutinio(html, jornadaEsperada, temporadaEsperada) {
-  // El selector de jornadas de la página lista TODAS las jornadas como
-  // opciones (cada una con su propio title="QUINIELA JORNADA N"), así que no
-  // sirve para confirmar cuál se ha servido. El <link rel="canonical"> sí es
-  // único por página.
-  if (html.indexOf(`rel="canonical" href="https://www.eduardolosilla.es/quiniela/ayudas/escrutinio/jornada_${jornadaEsperada}"`) === -1) {
-    throw new Error(`la página no confirma ser la jornada ${jornadaEsperada}`);
-  }
-  // La URL no lleva temporada: sirve la de la temporada en curso. Si
-  // resultados.json guarda una jornada de una temporada ya cerrada (el
-  // número se repite cada temporada), hay que comprobar la temporada en el
-  // título ("JORNADA 5 - 26/27") para no colar el escrutinio equivocado.
-  const cap = html.match(/JORNADA\s+\d+\s*-\s*(\d{2})\/(\d{2})/);
-  if (!cap) throw new Error("no encontré la temporada en la página");
-  const temporadaPagina = `20${cap[1]}-20${cap[2]}`;
-  if (temporadaPagina !== temporadaEsperada) {
-    throw new Error(`la página es de la temporada ${temporadaPagina}, no ${temporadaEsperada}`);
-  }
-  const porCategoria = {};
-  for (const m of html.matchAll(
-    /aciertos__qty">(\d+)<\/span>Aciertos[\s\S]*?acertantes">\s*([\d.]+)\s*<[\s\S]*?premio">\s*([\d.,]+)\s*€/g
-  )) {
-    porCategoria[m[1]] = { acertantes: Number(m[2].replace(/\./g, "")), premio: euros(m[3]) };
-  }
-  const diez = porCategoria["10"];
-  if (!diez || diez.acertantes === 0) return null;
-
-  const categorias = {};
-  CATEGORIAS_PREMIO.forEach((c) => { if (porCategoria[c]) categorias[c] = porCategoria[c]; });
-  return categorias;
-}
-
+/* ---------- 3. escrutinio (premios en euros) y resultados perdidos ---------- */
+// eduardolosilla.es publica, para cada jornada, la combinación ganadora, los
+// acertantes y lo que cobra cada boleto. El escrutinio tarda unos días, así que
+// se reintenta en cada pasada hasta que aparezca.
+//
+// De paso sirve de red: si el marcador pasó de jornada antes de que el bot la
+// recogiera (pasó con la J7 y la J17), el resultado sale de aquí.
+const historico = leer(HISTORICO, []);
+const resultados = leer(RESULTADOS, []);
 const escrutinio = leer(ESCRUTINIO, []);
-const resultadosCerrados = leer(RESULTADOS, []);
-const pendientesEscrutinio = resultadosCerrados.filter(
-  (r) => !escrutinio.some((e) => e.jornada === r.jornada && e.temporada === r.temporada)
-);
+const buscar = (lista, x) => lista.find((y) => y.jornada === x.jornada && y.temporada === x.temporada);
+const porJornada = (a, b) =>
+  String(a.temporada).localeCompare(String(b.temporada)) || a.jornada - b.jornada;
 
-for (const r of pendientesEscrutinio) {
+const pasadas = [...historico, ...resultados.filter((r) => !buscar(historico, r))].sort(porJornada);
+const incompletas = pasadas.filter((x) => {
+  const r = buscar(resultados, x);
+  return !r || !r.pleno || !buscar(escrutinio, x);
+});
+
+for (const x of incompletas) {
   try {
-    const html = decodificar(await pedir(URL_ESCRUTINIO(r.jornada), "buffer"));
-    const categorias = extraerEscrutinio(html, r.jornada, r.temporada);
+    const html = decodificar(await pedir(URL_ESCRUTINIO(x.jornada), "buffer"));
+    comprobarPagina(html, x.jornada, x.temporada);
+
+    const oficial = extraerCombinacion(html);
+    const guardado = buscar(resultados, x);
+    if (oficial && !guardado) {
+      resultados.push({ temporada: x.temporada, jornada: x.jornada, ...oficial });
+      resultados.sort(porJornada);
+      escribir(RESULTADOS, resultados);
+      console.log(`J${x.jornada}: resultado recuperado del escrutinio (${oficial.signos}).`);
+    } else if (oficial && !guardado.pleno && oficial.pleno && oficial.signos === guardado.signos) {
+      guardado.pleno = oficial.pleno;
+      escribir(RESULTADOS, resultados);
+      console.log(`J${x.jornada}: añadido el Pleno al 15 (${oficial.pleno}).`);
+    } else if (oficial && oficial.signos !== guardado.signos) {
+      console.log(`J${x.jornada}: AVISO, el escrutinio da ${oficial.signos} y hay guardado ${guardado.signos}.`);
+    }
+
+    if (buscar(escrutinio, x)) continue;
+    const categorias = extraerEscrutinio(html);
     if (!categorias) {
-      console.log(`J${r.jornada}: escrutinio todavía no publicado.`);
+      console.log(`J${x.jornada}: escrutinio todavía no publicado.`);
       continue;
     }
-    escrutinio.push({ temporada: r.temporada, jornada: r.jornada, categorias });
-    escrutinio.sort(
-      (a, b) => String(a.temporada).localeCompare(String(b.temporada)) || a.jornada - b.jornada
-    );
+    escrutinio.push({ temporada: x.temporada, jornada: x.jornada, categorias });
+    escrutinio.sort(porJornada);
     escribir(ESCRUTINIO, escrutinio);
-    console.log(`J${r.jornada}: escrutinio guardado (categorías ${Object.keys(categorias).join(", ")}).`);
+    console.log(`J${x.jornada}: escrutinio guardado (categorías ${Object.keys(categorias).join(", ")}).`);
   } catch (e) {
-    console.log(`J${r.jornada}: no se pudo leer el escrutinio (${e.message}).`);
+    console.log(`J${x.jornada}: no se pudo leer el escrutinio (${e.message}).`);
   }
 }
 
