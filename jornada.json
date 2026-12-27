@@ -4,84 +4,84 @@
     "jornada": "https://static.quinielista.es/quinielista/jornada_quiniela.json",
     "cartel": "https://www.mundodeportivo.com/servicios/quiniela"
   },
-  "_actualizado": "2026-12-20",
+  "_actualizado": "2026-12-27",
   "temporada": "2026-2027",
-  "jornada": 32,
-  "cartelJornada": 32,
+  "jornada": 33,
+  "cartelJornada": 33,
   "partidos": [
     {
       "partido": 1,
-      "local": "Aston Villa",
-      "visitante": "Leeds"
+      "local": "Rayo",
+      "visitante": "At.Madrid"
     },
     {
       "partido": 2,
-      "local": "Everton",
-      "visitante": "Sunderland"
+      "local": "Levante",
+      "visitante": "Valencia"
     },
     {
       "partido": 3,
-      "local": "Fulham",
-      "visitante": "Brighton"
+      "local": "R.Sociedad",
+      "visitante": "Osasuna"
     },
     {
       "partido": 4,
-      "local": "Ipswich",
-      "visitante": "Brentford"
+      "local": "Villarreal",
+      "visitante": "Sevilla"
     },
     {
       "partido": 5,
-      "local": "Tottenham",
-      "visitante": "Bournemouth"
+      "local": "R.Madrid",
+      "visitante": "Getafe"
     },
     {
       "partido": 6,
-      "local": "Hull",
-      "visitante": "Liverpool"
+      "local": "Málaga",
+      "visitante": "Elche"
     },
     {
       "partido": 7,
-      "local": "Newcastle",
-      "visitante": "Man.City"
+      "local": "Racing S.",
+      "visitante": "Ath.Club"
     },
     {
       "partido": 8,
-      "local": "Coventry",
-      "visitante": "Chelsea"
+      "local": "Celta",
+      "visitante": "Deportivo"
     },
     {
       "partido": 9,
-      "local": "Man.United",
-      "visitante": "Nottingham"
+      "local": "Betis",
+      "visitante": "Alavés"
     },
     {
       "partido": 10,
-      "local": "Celtic",
-      "visitante": "Motherwell"
+      "local": "Girona",
+      "visitante": "Sabadell"
     },
     {
       "partido": 11,
-      "local": "Dundee",
-      "visitante": "St. Mirren"
+      "local": "Valladolid",
+      "visitante": "Burgos"
     },
     {
       "partido": 12,
-      "local": "Falkirk",
-      "visitante": "Dundee United"
+      "local": "Granada",
+      "visitante": "Almería"
     },
     {
       "partido": 13,
-      "local": "St.Johnstone",
-      "visitante": "Aberdeen"
+      "local": "Las Palmas",
+      "visitante": "Tenerife"
     },
     {
       "partido": 14,
-      "local": "Kilmarnock",
-      "visitante": "Rangers"
+      "local": "R.Oviedo",
+      "visitante": "Castellón"
     }
   ],
   "pleno15": {
-    "local": "Crystal Palace",
-    "visitante": "Arsenal"
+    "local": "Espanyol",
+    "visitante": "Barcelona"
   }
 }

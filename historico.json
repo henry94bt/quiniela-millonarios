@@ -2478,5 +2478,85 @@
       "local": "Ath.Club",
       "visitante": "Betis"
     }
+  },
+  {
+    "temporada": "2026-2027",
+    "jornada": 32,
+    "partidos": [
+      {
+        "partido": 1,
+        "local": "Aston Villa",
+        "visitante": "Leeds"
+      },
+      {
+        "partido": 2,
+        "local": "Everton",
+        "visitante": "Sunderland"
+      },
+      {
+        "partido": 3,
+        "local": "Fulham",
+        "visitante": "Brighton"
+      },
+      {
+        "partido": 4,
+        "local": "Ipswich",
+        "visitante": "Brentford"
+      },
+      {
+        "partido": 5,
+        "local": "Tottenham",
+        "visitante": "Bournemouth"
+      },
+      {
+        "partido": 6,
+        "local": "Hull",
+        "visitante": "Liverpool"
+      },
+      {
+        "partido": 7,
+        "local": "Newcastle",
+        "visitante": "Man.City"
+      },
+      {
+        "partido": 8,
+        "local": "Coventry",
+        "visitante": "Chelsea"
+      },
+      {
+        "partido": 9,
+        "local": "Man.United",
+        "visitante": "Nottingham"
+      },
+      {
+        "partido": 10,
+        "local": "Celtic",
+        "visitante": "Motherwell"
+      },
+      {
+        "partido": 11,
+        "local": "Dundee",
+        "visitante": "St. Mirren"
+      },
+      {
+        "partido": 12,
+        "local": "Falkirk",
+        "visitante": "Dundee United"
+      },
+      {
+        "partido": 13,
+        "local": "St.Johnstone",
+        "visitante": "Aberdeen"
+      },
+      {
+        "partido": 14,
+        "local": "Kilmarnock",
+        "visitante": "Rangers"
+      }
+    ],
+    "pleno15": {
+      "local": "Crystal Palace",
+      "visitante": "Arsenal"
+    }
   }
 ]
